@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tercha Logistics | Logística, compras y soluciones tecnológicas</title>
+<meta name="description" content="Tercha Logistics: transporte y logística, gestión de compras y soluciones tecnológicas con las mejores marcas de infraestructura, gestión de datos y seguridad.">
+<style>
+  :root{
+    --navy:#0b1b3a; --blue:#2563ff; --sky:#e8f0ff; --cyan:#22d3ee; --orange:#ff8a3d;
+    --ink:#101828; --muted:#5d6b82; --bg:#f6f8fc; --line:#e4e9f2;
+    --r:22px; --shadow:0 12px 40px rgba(37,99,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 16px}
+  .bar{max-width:1180px;margin:12px auto 0;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 24px rgba(16,24,40,.06)}
+  /* Logo */
+  .logo{display:flex;align-items:center;gap:10px;line-height:1}
+  .logo svg{width:46px;height:46px;flex:none;transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+  .logo:hover svg{transform:rotate(-8deg) scale(1.08)}
+  .logo .lt{display:grid;gap:4px}
+  .logo .lt b{font-size:1.3rem;font-weight:900;letter-spacing:.06em;color:#1b75bc}
+  .logo .lt small{font-size:.62rem;font-weight:700;letter-spacing:.34em;color:#f58a1f;padding-left:2px}
+  .foot .logo .badge{background:#fff;border-radius:18px;padding:8px 16px 8px 10px;display:flex;align-items:center;gap:10px}
+  .foot .logo svg{width:40px;height:40px}
+
+  /* Navbar mejorado */
+  .bar{transition:padding .3s,box-shadow .3s,background .3s,margin .3s}
+  header.scrolled .bar{padding-top:6px;padding-bottom:6px;box-shadow:0 12px 36px rgba(16,24,40,.14);background:rgba(255,255,255,.95)}
+  header.scrolled .logo svg{width:38px;height:38px}
+  .bar .menu{background:var(--bg);padding:5px;border-radius:999px;gap:2px;position:relative}
+  .bar .menu a{position:relative;padding:9px 20px}
+  .bar .menu a.active{background:#fff;color:var(--blue);box-shadow:0 3px 12px rgba(16,24,40,.10)}
+  .bar .btn{padding:12px 22px}
+  .bar .btn .arr{display:inline-block;transition:transform .25s}
+  .bar .btn:hover .arr{transform:translateX(4px)}
+  @keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+  @media(max-width:880px){
+    .bar{position:relative;padding:8px 8px 8px 16px}
+    .bar .menu{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:26px;padding:12px;gap:4px;box-shadow:0 20px 50px rgba(16,24,40,.18)}
+    .bar .menu.open{display:flex;animation:drop .25s ease}
+    .bar .menu li{display:block}
+    .bar .menu a{display:block;padding:14px 18px;font-size:1.02rem;border-radius:16px}
+    .bar .menu a.active{background:var(--sky);box-shadow:none}
+    .burger.on{background:var(--navy);color:#fff}
+    .logo .lt b{font-size:1.1rem}
+    .logo svg{width:40px;height:40px}
+    .burger{display:grid;place-items:center}
+    .bar .menu .mcta{display:block}
+  }
+  .menu .mcta{display:none}
+  .menu{display:flex;gap:6px;list-style:none}
+  .menu a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:.93rem;color:var(--muted);transition:.2s}
+  .menu a:hover{background:var(--sky);color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:.25s;box-shadow:0 8px 20px rgba(37,99,255,.28)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,255,.38)}
+  .btn.light{background:#fff;color:var(--navy);box-shadow:none}
+  .btn.line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);box-shadow:none}
+  .btn.line:hover{background:rgba(255,255,255,.12)}
+  .burger{display:none;background:var(--sky);border:0;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;margin:0;padding:170px 0 120px;background:var(--navy);color:#fff}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+  .b1{width:460px;height:460px;background:var(--blue);top:-120px;right:-80px}
+  .b2{width:340px;height:340px;background:var(--cyan);bottom:-140px;left:-60px;opacity:.35}
+  .b3{width:220px;height:220px;background:var(--orange);top:160px;left:46%;opacity:.25}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:22px}
+  .pill b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:20px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:1.15rem;color:#c5d0e6;max-width:520px;margin-bottom:34px}
+  .hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .cards{position:relative;display:grid;gap:16px}
+  .fcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:20px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+  .fcard:nth-child(2){margin-left:36px}
+  .fcard .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;flex:none}
+  .fcard strong{display:block;font-size:1.02rem}
+  .fcard span{font-size:.88rem;color:#c5d0e6}
+
+  /* Sections */
+  section{padding:100px 0}
+  .alt{background:var(--bg)}
+  .tag{display:inline-block;color:var(--blue);background:var(--sky);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:16px}
+  h2{font-size:clamp(1.9rem,3.6vw,2.8rem);letter-spacing:-.03em;line-height:1.12;margin-bottom:16px}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:640px}
+  .center{text-align:center}.center .lead{margin:0 auto}
+
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+  .about p{color:var(--muted);margin-top:14px}
+  .vals{display:grid;gap:14px}
+  .val{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow);transition:.25s}
+  .val:hover{transform:translateX(6px)}
+  .val .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;background:var(--sky)}
+  .val b{letter-spacing:.04em}
+
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:52px;text-align:left}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;transition:.3s;position:relative;overflow:hidden}
+  .svc:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:#c9d9ff}
+  .svc .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:22px}
+  .svc h3{font-size:1.3rem;margin-bottom:10px;letter-spacing:-.01em}
+  .svc p{color:var(--muted)}
+  .svc .num{position:absolute;top:18px;right:26px;font-size:3rem;font-weight:800;color:var(--sky)}
+
+  /* Productos */
+  .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:44px 0 8px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px}
+  .filters button{font:inherit;font-size:.92rem;font-weight:700;border:0;background:var(--bg);color:var(--muted);padding:11px 22px;border-radius:999px;cursor:pointer;transition:.2s}
+  .filters button:hover{background:var(--sky);color:var(--blue)}
+  .filters button.on{background:var(--navy);color:#fff}
+  .search{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px 11px 44px;min-width:240px;outline:0;transition:.2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235d6b82' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px center}
+  .search:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--sky)}
+  .cat-head{display:flex;align-items:center;gap:14px;margin:54px 0 20px}
+  .cat-head .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;background:var(--sky)}
+  .cat-head h3{font-size:1.5rem;letter-spacing:-.02em}
+  .cat-head small{display:block;color:var(--muted);font-size:.9rem;font-weight:500}
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .product{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:.3s}
+  .product:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d9ff}
+  .product .top{display:flex;align-items:center;gap:14px}
+  .av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem;flex:none}
+  .product .brand{font-size:1.1rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .chip{display:inline-block;font-size:.72rem;font-weight:700;background:var(--bg);color:var(--muted);padding:3px 10px;border-radius:999px;margin-top:3px}
+  .product p{color:var(--muted);font-size:.95rem}
+  .lg{height:84px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center;padding:10px 14px;margin-bottom:4px;transition:.3s;overflow:hidden}
+  .lg img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+  .product:hover .lg{border-color:#c9d9ff;box-shadow:inset 0 0 0 3px var(--sky)}
+  .product:hover .lg img{transform:scale(1.07)}
+  .product .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .product .meta .chip{margin-top:0}
+  .empty{display:none;text-align:center;color:var(--muted);padding:50px 0}
+
+  .top2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;text-align:left}
+  .big{border-radius:28px;padding:40px;color:#fff;position:relative;overflow:hidden}
+  .big:nth-child(1){background:linear-gradient(135deg,var(--blue),#5b8cff)}
+  .big:nth-child(2){background:linear-gradient(135deg,#0ea5c6,var(--cyan))}
+  .big .ic{font-size:2.4rem;margin-bottom:14px}
+  .big h3{font-size:1.5rem;margin-bottom:8px}
+  .big p{opacity:.92}
+
+  .cta{background:var(--navy);color:#fff;border-radius:36px;padding:72px 32px;text-align:center;position:relative;overflow:hidden}
+  .cta p{color:#c5d0e6;max-width:520px;margin:0 auto 30px;font-size:1.1rem}
+  .cta .wrapin{position:relative}
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+  /* Fondos decorativos por sección */
+  section{position:relative;overflow:hidden;isolation:isolate}
+  section>.wrap{position:relative;z-index:1}
+  section::before,section::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+  .dots{position:absolute;z-index:-1;pointer-events:none;width:300px;height:220px;background-image:radial-gradient(rgba(37,99,255,.28) 2px,transparent 2.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+
+  #nosotros{background:linear-gradient(180deg,#f3f7ff 0%,#fff 70%)}
+  #nosotros::before{width:420px;height:420px;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 68%);top:-120px;left:-140px}
+  #nosotros::after{width:380px;height:380px;background:radial-gradient(circle,rgba(255,138,61,.20),transparent 68%);bottom:-140px;right:-100px}
+
+  #servicios{background:linear-gradient(135deg,#eaf1ff 0%,#f6f8fc 55%,#eafbff 100%)}
+  #servicios::before{width:520px;height:520px;background:radial-gradient(circle,rgba(37,99,255,.18),transparent 68%);top:-200px;right:-120px}
+  #servicios::after{width:420px;height:420px;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 68%);bottom:-180px;left:-120px}
+
+  #productos{background:#fff}
+  #productos::before{width:560px;height:560px;background:radial-gradient(circle,rgba(124,58,237,.12),transparent 68%);top:-160px;left:-200px}
+  #productos::after{width:520px;height:520px;background:radial-gradient(circle,rgba(37,99,255,.14),transparent 68%);bottom:10%;right:-220px}
+
+  #premium{background:linear-gradient(160deg,#fff4ec 0%,#f6f8fc 50%,#eaf1ff 100%)}
+  #premium::before{width:440px;height:440px;background:radial-gradient(circle,rgba(255,138,61,.24),transparent 68%);top:-160px;left:-120px}
+  #premium::after{width:460px;height:460px;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 68%);bottom:-180px;right:-120px}
+
+  #contacto{background:linear-gradient(180deg,#fff 0%,#eef3ff 100%)}
+  #contacto::before{width:420px;height:420px;background:radial-gradient(circle,rgba(37,99,255,.16),transparent 68%);top:-60px;left:-140px}
+  #contacto::after{width:360px;height:360px;background:radial-gradient(circle,rgba(255,138,61,.18),transparent 68%);bottom:-100px;right:-80px}
+
+  footer{background:#eef3ff;padding:0;text-align:left;color:#c5d0e6;font-size:1rem}
+  .foot{position:relative;overflow:hidden;isolation:isolate;background:var(--navy);border-radius:44px 44px 0 0;padding:72px 0 28px}
+  .foot::before,.foot::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(70px)}
+  .foot::before{width:420px;height:420px;background:var(--blue);opacity:.35;top:-180px;right:-80px}
+  .foot::after{width:320px;height:320px;background:var(--cyan);opacity:.2;bottom:-160px;left:-60px}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:44px}
+  .foot .logo{color:#fff;margin-bottom:16px}
+  .foot p{font-size:.95rem;max-width:300px}
+  .foot h4{color:#fff;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .foot ul{list-style:none;display:grid;gap:11px;font-size:.95rem}
+  .foot ul a{display:inline-block;transition:.2s}
+  .foot ul a:hover{color:#fff;transform:translateX(5px)}
+  .social{display:flex;gap:10px;margin-top:22px}
+  .social a{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:.25s}
+  .social a:hover{background:var(--blue);transform:translateY(-3px)}
+  .social svg{width:18px;height:18px;fill:#fff}
+  .fcontact{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:.95rem}
+  .fcontact span{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+  .fbottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:54px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;color:#8fa0c0}
+  .totop{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;font-size:.88rem;transition:.25s}
+  .totop:hover{background:var(--blue);transform:translateY(-2px)}
+  @media(max-width:880px){.fgrid{grid-template-columns:1fr 1fr;gap:36px}.foot{border-radius:32px 32px 0 0;padding-top:56px}}
+  @media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .rv.in{opacity:1;transform:none}
+  .hidden{display:none!important}
+
+  /* Animaciones al cambiar productos */
+  #catalog{transition:opacity .18s ease,transform .18s ease}
+  #catalog.leaving{opacity:0;transform:translateY(10px) scale(.99)}
+  @keyframes pop{0%{opacity:0;transform:translateY(26px) scale(.92)}60%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+  .product.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*45ms)}
+  .cat-head.pop{animation:slideIn .45s ease both}
+  .filters button{position:relative}
+  .filters button.on{animation:tap .3s ease}
+  @keyframes tap{50%{transform:scale(.93)}}
+
+  @media(max-width:880px){
+    .hero{padding:130px 0 80px}
+    .hero .wrap,.about,.top2{grid-template-columns:1fr}
+    .fcard:nth-child(2){margin-left:0}
+    .menu{display:none;position:absolute;top:70px;left:16px;right:16px;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 16px 40px rgba(16,24,40,.12)}
+    .menu.open{display:flex}
+    .burger{display:block}
+    .bar .btn{display:none}
+    section{padding:72px 0}
+    .search{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100">
+    <g fill="none" stroke="#1b75bc" stroke-width="4.5" stroke-linecap="round">
+      <path d="M6 40h20"/><path d="M2 50h22"/><path d="M8 60h14"/><path d="M14 70h6" opacity=".7"/>
+    </g>
+    <path d="M30 24 60 8l32 16-32 17Z" fill="#f58a1f"/>
+    <path d="M30 31l27 14v43L30 72Z" fill="#1b75bc"/>
+    <path d="M63 45l29-14v41L63 88Z" fill="#1b75bc"/>
+  </symbol>
+</svg>
+
+<header id="top">
+  <div class="bar">
+    <a class="logo" href="#inicio" aria-label="Tercha Logistics, inicio">
+      <svg><use href="#mark"/></svg>
+      <span class="lt"><b>TERCHA</b><small>LOGISTICS</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li class="mcta"><a class="btn" href="#contacto" style="color:#fff;justify-content:center;margin-top:6px">Contáctanos <span class="arr">→</span></a></li>
+    </ul>
+    <a class="btn" href="#contacto">Contáctanos <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b></b> Tu socio logístico y tecnológico</span>
+      <h1>Movemos tu negocio con <em>logística y tecnología</em></h1>
+      <p>Transportamos, compramos y te asesoramos. Todo en un solo lugar, con las mejores marcas del mercado y atención cercana.</p>
+      <div class="btns">
+        <a class="btn light" href="#productos">Ver productos →</a>
+        <a class="btn line" href="#servicios">Nuestros servicios</a>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="fcard"><div class="ic" style="background:rgba(37,99,255,.35)">🚚</div><div><strong>Transporte y logística</strong><span>Entregas seguras y puntuales</span></div></div>
+      <div class="fcard"><div class="ic" style="background:rgba(255,138,61,.35)">🛒</div><div><strong>Gestión de compras</strong><span>Lo que necesites, con calidad</span></div></div>
+      <div class="fcard"><div class="ic" style="background:rgba(34,211,238,.35)">🛡️</div><div><strong>Tecnología y seguridad</strong><span>Soluciones de marcas líderes</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="dots" style="top:50px;left:3%"></div>
+  <div class="wrap about">
+    <div class="rv">
+      <span class="tag">Nosotros</span>
+      <h2>Soluciones logísticas confiables, a tu medida</h2>
+      <p>Somos una empresa dedicada a brindar soluciones logísticas y de transporte confiables, eficientes y adaptadas a las necesidades de nuestros clientes. Nos hemos consolidado como un socio estratégico para empresas que requieren un servicio de calidad, seguro y puntual.</p>
+      <p>Nuestro compromiso se basa en la excelencia operativa, la innovación tecnológica y la atención personalizada. Contamos con un equipo altamente capacitado y una moderna flota de vehículos que nos permite garantizar el transporte seguro de cualquier tipo de carga, desde mercancías generales hasta productos especializados.</p>
+    </div>
+    <div class="vals rv">
+      <div class="val"><div class="ic">⚡</div><b>EFICIENCIA</b></div>
+      <div class="val"><div class="ic">🤝</div><b>RESPONSABILIDAD</b></div>
+      <div class="val"><div class="ic">👥</div><b>TRABAJO EN EQUIPO</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt center" id="servicios">
+  <div class="dots" style="bottom:30px;right:4%"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Áreas de servicio</span>
+      <h2>Somos los mejores en lo que hacemos</h2>
+      <p class="lead">Tres áreas pensadas para que tu empresa no se detenga.</p>
+    </div>
+    <div class="grid3">
+      <div class="svc rv"><span class="num">01</span><div class="ic" style="background:#e8f0ff">🚚</div><h3>Transportación y logística</h3><p>Somos una empresa de transportación y logística con cobertura confiable y entregas puntuales.</p></div>
+      <div class="svc rv"><span class="num">02</span><div class="ic" style="background:#fff1e6">🛒</div><h3>Gestión de compras</h3><p>Gestionamos la compra de lo que necesites, con la mejor calidad.</p></div>
+      <div class="svc rv"><span class="num">03</span><div class="ic" style="background:#e0f8fd">💻</div><h3>Servicios tecnológicos</h3><p>Brindamos asesoría y gestionamos las mejores opciones tecnológicas para tus necesidades.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="dots" style="top:90px;right:2%"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Productos</span>
+      <h2>Las marcas líderes, a un mensaje de distancia</h2>
+      <p class="lead">Suministramos software y tecnología de los principales fabricantes para centros de datos definidos por software y seguridad empresarial.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">Todos</button>
+        <button data-f="infra">Infraestructura y redes</button>
+        <button data-f="datos">Gestión de datos</button>
+        <button data-f="seg">Seguridad</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Buscar marca o producto…" aria-label="Buscar">
+    </div>
+    <div id="catalog"></div>
+    <div class="empty" id="empty">😕 No encontramos resultados. Prueba con otra búsqueda.</div>
+  </div>
+</section>
+
+<section class="alt center" id="premium">
+  <div class="dots" style="top:40px;right:6%"></div>
+  <div class="wrap">
+    <div class="rv">
+      <span class="tag">Servicios top</span>
+      <h2>Pide con nosotros</h2>
+      <p class="lead">Gestionamos la transportación y la entrega de puerta a puerta, según tus necesidades.</p>
+    </div>
+    <div class="top2">
+      <div class="big rv"><div class="ic">🎯</div><h3>Servicio personalizado</h3><p>Nuestro equipo te brindará el mejor servicio con las mejores herramientas tecnológicas.</p></div>
+      <div class="big rv"><div class="ic">🏠</div><h3>Entrega de puerta a puerta</h3><p>Lo pides con nosotros y te lo entregamos en tu puerta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="blob b1" style="opacity:.35"></div><div class="blob b2" style="opacity:.25"></div>
+      <div class="wrapin">
+        <h2>¿Hablamos? Cuéntanos qué necesitas</h2>
+        <p>Te preparamos una propuesta a la medida, sin complicaciones.</p>
+        <a class="btn light" href="mailto:info@terchalogistics.com">Escríbenos ✉️</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="wrap">
+      <div class="fgrid">
+        <div>
+          <a class="logo" href="#inicio" aria-label="Tercha Logistics, inicio"><span class="badge"><svg><use href="#mark"/></svg><span class="lt"><b>TERCHA</b><small>LOGISTICS</small></span></span></a>
+          <p>Transporte, logística, gestión de compras y soluciones tecnológicas para empresas que no se detienen.</p>
+          <div class="social">
+            <a href="mailto:info@terchalogistics.com" aria-label="Correo"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.5 7v.1L12 13l7.5-5.9V7L12 12.2Z"/></svg></a>
+            <a href="#contacto" aria-label="Contacto"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Transportación y logística</a></li>
+            <li><a href="#servicios">Gestión de compras</a></li>
+            <li><a href="#servicios">Servicios tecnológicos</a></li>
+            <li><a href="#premium">Entrega puerta a puerta</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <div class="fcontact"><span>✉️</span><a href="mailto:info@terchalogistics.com">info@terchalogistics.com</a></div>
+          <div class="fcontact"><span>🕒</span><div>Atención personalizada para tu empresa</div></div>
+          <a class="btn" href="#contacto" style="margin-top:8px">Pedir propuesta</a>
+        </div>
+      </div>
+      <div class="fbottom">
+        <div>© <span id="y"></span> Tercha Logistics. Todos los derechos reservados.</div>
+        <a class="totop" href="#inicio">Volver arriba ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const CATS = {
+  infra:{icon:"🖥️",title:"Infraestructura y redes",sub:"Software Defined Datacenter", items:[
+    ["A10 Networks","Balanceo de carga","Entrega y aceleración de aplicaciones con alta disponibilidad."],
+    ["Citrix","Virtualización","Aplicaciones y escritorios virtuales accesibles desde cualquier lugar."],
+    ["F5","Aplicaciones","Entrega, optimización y protección de aplicaciones y APIs."],
+    ["GFI Software","Seguridad y TI","Seguridad de correo, archivado y herramientas de gestión de TI."],
+    ["Microsoft","Plataforma","Windows Server, Microsoft 365 y Azure para tu operación."],
+    ["N-able","Gestión remota","Monitoreo, gestión y respaldo de dispositivos para equipos de TI."],
+    ["Progress","Software","Herramientas de desarrollo, monitoreo de red y transferencia segura de archivos."],
+    ["Red Hat","Linux empresarial","Linux, OpenShift y automatización para entornos híbridos."],
+    ["SUSE","Linux empresarial","Linux y Kubernetes de código abierto para cargas críticas."],
+    ["TeamViewer","Acceso remoto","Soporte y control remoto de equipos de forma rápida y segura."],
+    ["VMware","Virtualización","Virtualización de servidores y nube privada para el centro de datos."]]},
+  datos:{icon:"💾",title:"Gestión de datos",sub:"Software Defined Datacenter", items:[
+    ["Acronis","Respaldo","Respaldo, recuperación y ciberprotección en una sola plataforma."],
+    ["ExaGrid","Almacenamiento","Almacenamiento de respaldo con deduplicación para ventanas de backup más cortas."],
+    ["Veeam","Respaldo","Respaldo y recuperación para entornos virtuales, físicos y en la nube."],
+    ["Veritas","Protección de datos","Protección y disponibilidad de datos empresariales a gran escala."]]},
+  seg:{icon:"🛡️",title:"Seguridad",sub:"Datos, redes, usuarios, nube y cumplimiento", items:[
+    ["A10 Networks","Red","Protección contra ataques DDoS y seguridad para tráfico de aplicaciones."],
+    ["Acronis","Datos","Ciberprotección integrada con respaldo y antimalware."],
+    ["Appgate","Zero Trust","Acceso seguro a la red basado en identidad y contexto."],
+    ["Check Point","Red","Firewalls y prevención de amenazas de nueva generación."],
+    ["Citrix","Red","Acceso seguro a aplicaciones y protección en el perímetro."],
+    ["CyberArk","Usuarios","Gestión y protección de accesos privilegiados."],
+    ["F5","Aplicaciones","Firewall de aplicaciones web y protección de APIs."],
+    ["GFI Software","Correo","Seguridad de correo y cumplimiento para empresas."],
+    ["Hillstone Networks","Red","Firewalls de nueva generación y detección de amenazas."],
+    ["Imperva","Datos","Seguridad de aplicaciones y bases de datos."],
+    ["Kaspersky","Endpoint","Antimalware y protección de equipos y servidores."],
+    ["Micro Focus","Cumplimiento","Soluciones de identidad, seguridad y cumplimiento."],
+    ["Microsoft","Nube","Seguridad e identidad con Microsoft 365 y Azure."],
+    ["N-able","Endpoint","Protección y gestión de endpoints para equipos de TI."],
+    ["Netskope","Nube","Seguridad de la nube y acceso seguro a la web (SASE)."],
+    ["Progress","Datos","Transferencia segura de archivos y control de datos sensibles."],
+    ["RSA","Usuarios","Autenticación multifactor y gestión de identidades."],
+    ["Sophos","Endpoint","Protección de endpoints, firewall y respuesta a incidentes."],
+    ["Symantec by Broadcom","Datos","Protección de endpoints y prevención de fuga de datos."],
+    ["Trellix","Amenazas","Detección y respuesta extendida (XDR) ante amenazas."],
+    ["Trend Micro","Nube","Protección de servidores, nube y endpoints."],
+    ["Utimaco","Cumplimiento","Cifrado y módulos de seguridad de hardware (HSM)."],
+    ["VU","Usuarios","Identidad digital y prevención de fraude."]]}
+};
+const LOGO={"A10 Networks":"a10","Citrix":"citrix","F5":"f5","GFI Software":"gfi","Microsoft":"microsoft","N-able":"nable","Progress":"progress","Red Hat":"redhat","SUSE":"suse","TeamViewer":"teamviewer","VMware":"vmware","Acronis":"acronis","ExaGrid":"exagrid","Veeam":"veeam","Veritas":"veritas","Appgate":"appgate","Check Point":"checkpoint","CyberArk":"cyberark","Hillstone Networks":"hillstone","Imperva":"imperva","Kaspersky":"kaspersky","Micro Focus":"microfocus","Netskope":"netskope","RSA":"rsa","Sophos":"sophos","Symantec by Broadcom":"symantec","Trellix":"trellix","Trend Micro":"trend","Utimaco":"utimaco","VU":"vu"};
+const COLORS=["#2563ff","#0ea5c6","#ff8a3d","#7c3aed","#e11d74","#16a34a","#f59e0b","#0b1b3a"];
+const color=s=>COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const ini=s=>{const w=s.split(/[\s-]+/);return (w.length>1?w[0][0]+w[1][0]:s.slice(0,2)).toUpperCase()};
+
+const root=document.getElementById('catalog');
+for(const [key,c] of Object.entries(CATS)){
+  const s=document.createElement('div');s.dataset.cat=key;
+  s.innerHTML=`<div class="cat-head"><div class="ic">${c.icon}</div><h3>${c.title}<small>${c.sub}</small></h3></div><div class="products">`+
+    c.items.map(([b,t,d])=>`<article class="product" data-s="${(b+' '+t+' '+d).toLowerCase()}"><div class="lg"><img src="logos/${LOGO[b]}.png" alt="Logo de ${b}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${ini(b)}',style:'background:${color(b)}'}))"></div><div class="meta"><div class="brand">${b}</div><span class="chip">${t}</span></div><p>${d}</p></article>`).join('')+`</div>`;
+  root.appendChild(s);
+}
+
+let filter='all';
+function apply(){
+  const q=document.getElementById('q').value.trim().toLowerCase();let total=0;
+  root.querySelectorAll('[data-cat]').forEach(sec=>{
+    let n=0;
+    sec.querySelectorAll('.product').forEach(p=>{const ok=!q||p.dataset.s.includes(q);p.classList.toggle('hidden',!ok);if(ok)n++});
+    const show=(filter==='all'||sec.dataset.cat===filter)&&n>0;
+    sec.classList.toggle('hidden',!show);if(show)total+=n;
+  });
+  document.getElementById('empty').style.display=total?'none':'block';
+}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timer;
+function change(){
+  if(still){apply();return}
+  clearTimeout(timer);
+  root.classList.add('leaving');
+  timer=setTimeout(()=>{
+    apply();
+    root.querySelectorAll('.pop').forEach(e=>e.classList.remove('pop'));
+    void root.offsetWidth; // reinicia las animaciones
+    root.querySelectorAll('[data-cat]:not(.hidden)').forEach(sec=>{
+      sec.querySelector('.cat-head').classList.add('pop');
+      sec.querySelectorAll('.product:not(.hidden)').forEach((p,i)=>{p.style.setProperty('--i',Math.min(i,14));p.classList.add('pop')});
+    });
+    root.classList.remove('leaving');
+  },180);
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  filter=b.dataset.f;change();
+});
+document.getElementById('q').addEventListener('input',change);
+
+const menu=document.getElementById('menu'),burger=document.getElementById('burger');
+function setMenu(open){menu.classList.toggle('open',open);burger.classList.toggle('on',open);burger.textContent=open?'✕':'☰';burger.setAttribute('aria-expanded',open)}
+burger.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains('open'))};
+menu.addEventListener('click',()=>setMenu(false));
+document.addEventListener('click',e=>{if(!e.target.closest('.bar'))setMenu(false)});
+addEventListener('scroll',()=>setMenu(false),{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* Navbar: sombra al bajar y enlace activo según la sección visible */
+const hdr=document.getElementById('top');
+const links=[...document.querySelectorAll('.bar .menu a[href^="#"]:not(.btn)')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function spy(){
+  hdr.classList.toggle('scrolled',scrollY>20);
+  const y=scrollY+innerHeight*.35;let cur=-1;
+  secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+}
+addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
