@@ -452,6 +452,7 @@ const CATS = {
     ["Utimaco","Cumplimiento","Cifrado y módulos de seguridad de hardware (HSM)."],
     ["VU","Usuarios","Identidad digital y prevención de fraude."]]}
 };
+const SVG=new Set(["acronis","citrix","imperva","microsoft","redhat","teamviewer","utimaco","veeam"]);
 const LOGO={"A10 Networks":"a10","Citrix":"citrix","F5":"f5","GFI Software":"gfi","Microsoft":"microsoft","N-able":"nable","Progress":"progress","Red Hat":"redhat","SUSE":"suse","TeamViewer":"teamviewer","VMware":"vmware","Acronis":"acronis","ExaGrid":"exagrid","Veeam":"veeam","Veritas":"veritas","Appgate":"appgate","Check Point":"checkpoint","CyberArk":"cyberark","Hillstone Networks":"hillstone","Imperva":"imperva","Kaspersky":"kaspersky","Micro Focus":"microfocus","Netskope":"netskope","RSA":"rsa","Sophos":"sophos","Symantec by Broadcom":"symantec","Trellix":"trellix","Trend Micro":"trend","Utimaco":"utimaco","VU":"vu"};
 const COLORS=["#2563ff","#0ea5c6","#ff8a3d","#7c3aed","#e11d74","#16a34a","#f59e0b","#0b1b3a"];
 const color=s=>COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
@@ -461,7 +462,7 @@ const root=document.getElementById('catalog');
 for(const [key,c] of Object.entries(CATS)){
   const s=document.createElement('div');s.dataset.cat=key;
   s.innerHTML=`<div class="cat-head"><div class="ic">${c.icon}</div><h3>${c.title}<small>${c.sub}</small></h3></div><div class="products">`+
-    c.items.map(([b,t,d])=>`<article class="product" data-s="${(b+' '+t+' '+d).toLowerCase()}"><div class="lg"><img src="logos/${LOGO[b]}.png" alt="Logo de ${b}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${ini(b)}',style:'background:${color(b)}'}))"></div><div class="meta"><div class="brand">${b}</div><span class="chip">${t}</span></div><p>${d}</p></article>`).join('')+`</div>`;
+    c.items.map(([b,t,d])=>`<article class="product" data-s="${(b+' '+t+' '+d).toLowerCase()}"><div class="lg"><img src="logos/${LOGO[b]}.${SVG.has(LOGO[b])?"svg":"png"}" alt="Logo de ${b}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${ini(b)}',style:'background:${color(b)}'}))"></div><div class="meta"><div class="brand">${b}</div><span class="chip">${t}</span></div><p>${d}</p></article>`).join('')+`</div>`;
   root.appendChild(s);
 }
 
